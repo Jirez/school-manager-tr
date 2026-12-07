@@ -258,6 +258,7 @@ const FeePaymentDashboard = () => {
               values.showOnlyIncomplete
             }
                 `}
+            title={t('sidebar.reports.studentPaymentDashboard')}
           />
         ) : (
           <EmptyState>

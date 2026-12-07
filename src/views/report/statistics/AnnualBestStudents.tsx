@@ -58,6 +58,7 @@ const AnnualBestStudents = () => {
         {values.schoolYear && debouncedAverage && (
           <PdfViewer
             url={`reports/${enterpriseId}-best-${values.schoolYear.id}.pdf?minAverage=${debouncedAverage}&params=columnBorder:true,rowNumber:true,title:Liste des élèves ayant obtenu une moyenne >= ${debouncedAverage}`}
+            title={t('sidebar.reports.studentList')}
           />
         )}
       </div>

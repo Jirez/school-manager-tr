@@ -327,6 +327,7 @@ const QuarterlyCompReportCard = () => {
             }&apc=${values.apc}&sort=BY_MERIT&printingDate=${dayjs(
               values.printingDate,
             ).format('DD/MM/YYYY')}&model=${values.model.value}`}
+            title={t('sidebar.reports.quarterlyCompReport')}
           />
         ) : (
           <CompactEmptyState>

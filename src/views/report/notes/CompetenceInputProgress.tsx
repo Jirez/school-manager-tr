@@ -68,6 +68,7 @@ const CompetenceInputProgress = () => {
         {values.orientation && values.period && (
           <PdfViewer
             url={`reports/${enterpriseId}-${values.period.id}-competence-input-progress.pdf?orientation=${values.orientation}`}
+            title={t('label-competenceInputProgress')}
           />
         )}
       </div>

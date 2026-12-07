@@ -45,6 +45,7 @@ const EvaluatedCompetences = () => {
         {values.period && (
           <PdfViewer
             url={`reports/eval-comp-${enterpriseId}-${values.period.id}.pdf`}
+            title={t('sidebar.reports.evaluatedCompetences')}
           />
         )}
       </div>

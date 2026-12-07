@@ -138,6 +138,7 @@ const ExpenseReport = () => {
           }${description ? `,description:${description}` : ''},${
             currentValues.search
           }&params=${params}`}
+          title={t('label-expenseReport')}
         />
       )}
     </ReportContainer>

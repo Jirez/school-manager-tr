@@ -125,7 +125,6 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
               state: { imageUrl: result.user.secretImageUri },
             })
           }
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
           if (meta.close) {
             modal?.hide()
           }
@@ -167,10 +166,8 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
         {/* Account Holder Section - Only for new users */}
         {!user && (
           <FormSection
-            title={m.label_accountHolder() || 'Titulaire du compte'}
-            description={
-              m.label_accountHolderDesc() || 'Sélectionnez la personne associée'
-            }
+            title={m.label_accountHolder()}
+            description={m.label_accountHolderDesc()}
             icon={<UserCheck size={18} />}
             color="#7367f0"
             className="col-span-full"
@@ -207,10 +204,8 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
 
         {/* Basic Information Section */}
         <FormSection
-          title={m.label_loginInfo() || 'Informations de connexion'}
-          description={
-            m.label_loginInfoDesc() || "Identifiants de l'utilisateur"
-          }
+          title={m.label_loginInfo()}
+          description={m.label_loginInfoDesc()}
           icon={<User size={18} />}
           color="#28c76f"
         >
@@ -250,7 +245,7 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
             user
               ? m.label_passwordCurrentDesc() ||
                 'Laisser vide pour ne pas changer'
-              : m.label_passwordDesc() || 'Créez un mot de passe sécurisé'
+              : m.label_passwordDesc()
           }
           icon={<Lock size={18} />}
           color="#ff9f43"
@@ -266,7 +261,6 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
                     autoComplete="new-password"
                     prepend={<Lock size={16} />}
                     placeholder={m.label_password()}
-                    type="password"
                   />
                 )}
               />
@@ -296,10 +290,8 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
 
         {/* Security Settings Section */}
         <FormSection
-          title={m.label_securitySettings() || 'Sécurité'}
-          description={
-            m.label_securitySettingsDesc() || 'Authentification et accès'
-          }
+          title={m.label_securitySettings()}
+          description={m.label_securitySettingsDesc()}
           icon={<Shield size={18} />}
           color="#ea5455"
         >
@@ -307,7 +299,7 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
             <ToggleOption
               icon={<UserCheck size={16} />}
               title={m.label_active()}
-              description={m.label_activeUserDesc() || 'Compte activé'}
+              description={m.label_activeUserDesc()}
               isActive={isEnabled}
             >
               <AppField
@@ -319,7 +311,7 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
             <ToggleOption
               icon={<Smartphone size={16} />}
               title={m.label_mfa()}
-              description={m.label_mfaDesc() || 'Authentification 2FA'}
+              description={m.label_mfaDesc()}
               isActive={mfa}
             >
               <AppField
@@ -332,10 +324,8 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
 
         {/* Roles Section */}
         <FormSection
-          title={m.label_roles() || 'Rôles & Permissions'}
-          description={
-            m.label_rolesDesc() || "Accès et privilèges de l'utilisateur"
-          }
+          title={m.label_roles()}
+          description={m.label_rolesDesc()}
           icon={<CheckCircle size={18} />}
           color="#00cfe8"
         >
@@ -360,8 +350,8 @@ const UserForm: FC<UserFormProps> = ({ user, action, modal, ...props }) => {
                       loading={loadingGroup}
                       prepend={<Shield size={16} />}
                       options={roles || undefined}
-                      getOptionLabel={(option) => option.name}
-                      getOptionValue={(option) => option.id}
+                      getOptionLabel={(option: any) => option.name}
+                      getOptionValue={(option: any) => option.id}
                       isMulti={true}
                       onChange={(val) => setFieldValue('roles', val)}
                     />

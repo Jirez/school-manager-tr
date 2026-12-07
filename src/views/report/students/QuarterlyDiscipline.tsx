@@ -45,6 +45,7 @@ const QuarterlyDiscipline = () => {
             url={`reports/quarterly-discipline-${enterpriseId}.pdf?search=clazz:${buildOptions(
               values.clazz,
             )}`}
+            title={t('label-annualMarkSheet')}
           />
         )}
       </div>

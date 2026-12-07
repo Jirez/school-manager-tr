@@ -81,10 +81,12 @@ const StudentMultiColumns = () => {
             url={`reports/${enterpriseId}-all-multicolumn-student-list.pdf?classes=${buildOptions(
               values.clazz,
             )}&params=title:Liste des élèves`}
+            title={t('sidebar.reports.studentList')}
           />
         ) : values.showAll ? (
           <PdfViewer
             url={`reports/${enterpriseId}-all-multicolumn-student-list.pdf?params=title:Liste des élèves`}
+            title={t('sidebar.reports.studentList')}
           />
         ) : (
           <EmptyState>

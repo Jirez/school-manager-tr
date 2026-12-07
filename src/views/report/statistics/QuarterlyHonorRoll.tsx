@@ -196,6 +196,7 @@ const QuarterlyHonorRoll = () => {
             )}&withBackground=${
               values.background
             }&params=columnBorder:true,rowNumber:true,title:Liste des ${debouncedValue} premiers trimestriel`}
+            title={t('label-quarterlyHonorRoll')}
           />
         ) : (
           <EmptyState>

@@ -15,7 +15,7 @@ const SequentialNthFirst = () => {
     last: false,
   })
   const debouncedValue = useDebounce(values.nth, { wait: 1000 })
-  //const [nth, setNth] = useState("5");
+  // const [nth, setNth] = useState("5");
   const { enterpriseId } = useAuthentication()
   const { t } = useTranslation()
 
@@ -68,6 +68,7 @@ const SequentialNthFirst = () => {
         {values.subPeriod && debouncedValue && (
           <PdfViewer
             url={`reports/sequential-nth-first-${enterpriseId}-${values.subPeriod.id}.pdf?nth=${debouncedValue}&last=${values.last}&params=columnBorder:true,rowNumber:true,title:Liste des ${debouncedValue} premiers séquentiel`}
+            title={t('label-sequentialNthFirst')}
           />
         )}
       </div>

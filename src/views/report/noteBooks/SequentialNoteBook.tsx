@@ -71,6 +71,7 @@ const SequentialNoteBook = () => {
         {values.clazz && values.subPeriod && (
           <PdfViewer
             url={`reports/sequential-note-book-${enterpriseId}-${values.clazz.id}-${values.subPeriod.id}.pdf`}
+            title={t('label-sequentialNoteBook')}
           />
         )}
       </div>

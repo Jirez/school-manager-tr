@@ -63,6 +63,7 @@ const AnnualStatistics = () => {
             url={`reports/${enterpriseId}-annual-statistics.pdf?search=schoolYear:${
               values.schoolYear.id
             }${values.section ? ',section:' + values.section.id : ''}`}
+            title={t('label-annualStatistics')}
           />
         )}
       </div>

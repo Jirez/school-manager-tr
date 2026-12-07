@@ -121,7 +121,6 @@ const config = defineConfig({
     },
   },
   css: {
-    devSourcemap: false,
     /* transformer: "lightningcss", // Use lightningcss for faster CSS transformation
       lightningcss: {
         targets: {
@@ -137,6 +136,11 @@ const config = defineConfig({
           path.resolve(import.meta.dirname, 'src'),
         ],
       },
+    },
+  },
+  dev: {
+    sourcemap: {
+      css: false,
     },
   },
 

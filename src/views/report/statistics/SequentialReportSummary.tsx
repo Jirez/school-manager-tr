@@ -41,6 +41,7 @@ const SequentialReportSummary = () => {
         {values.subPeriod && (
           <PdfViewer
             url={`reports/sequential-report-summary-${enterpriseId}-${values.subPeriod.id}.pdf`}
+            title={t('label-sequentialReportSummary')}
           />
         )}
       </div>

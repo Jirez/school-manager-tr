@@ -67,6 +67,7 @@ const AccountReport = () => {
         {show ? (
           <PdfViewer
             url={`reports/account-list-${enterpriseId}.pdf?search=enterprise:${enterpriseId}&params=${params}`}
+            title={t('label-accountReport')}
           />
         ) : (
           <EmptyState>

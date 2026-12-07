@@ -232,6 +232,7 @@ const QuarterlyReportCard = () => {
             }&sort=BY_MERIT&printingDate=${dayjs(values.printingDate).format(
               'DD/MM/YYYY',
             )}`}
+            title={t('sidebar.reports.quarterlyReport')}
           />
         ) : (
           <EmptyState>

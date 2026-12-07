@@ -121,6 +121,7 @@ const ExpenseSummary = () => {
       {show && (
         <PdfViewer
           url={`reports/expense-summary-${enterpriseId}.pdf?search=enterprise:${enterpriseId}${categories && categories.length > 0 ? `,category:${buildPartialFilters(categories, 'id')}` : ''},${currentValues.search}&params=${params}`}
+          title={t('label-expenseSummary')}
         />
       )}
     </ReportContainer>

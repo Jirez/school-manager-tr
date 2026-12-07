@@ -74,6 +74,7 @@ const QuarterlyNoteBook = () => {
         {values.clazz && values.period ? (
           <PdfViewer
             url={`reports/quarterly-note-book-${enterpriseId}-${values.clazz.id}-${values.period.id}.pdf`}
+            title={t('label-quarterlyNoteBook')}
           />
         ) : (
           <EmptyState>

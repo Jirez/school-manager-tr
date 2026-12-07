@@ -138,6 +138,7 @@ const FeePaymentDetailByDate = () => {
                 : ''
             },${currentValues.search}&params=${params}
                 `}
+            title={t('sidebar.reports.studentPaymentDetailByDate')}
           />
         )}
       </div>

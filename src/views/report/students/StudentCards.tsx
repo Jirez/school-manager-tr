@@ -93,6 +93,7 @@ const StudentCards = () => {
             url={`reports/student-card-${enterpriseId}.pdf?search=clazz:${buildOptions(
               values.clazz,
             )}&params=title:Liste des élèves`}
+            title={t('sidebar.reports.studentCard')}
           />
         ) : (
           <EmptyState>

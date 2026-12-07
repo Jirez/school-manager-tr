@@ -43,6 +43,7 @@ const AppliedCoefficients = () => {
         {values.schoolYear && (
           <PdfViewer
             url={`reports/applied-coefficients-${enterpriseId}.pdf?search=schoolYear:${values.schoolYear.id}`}
+            title={t('label-appliedCoefficients')}
           />
         )}
       </div>

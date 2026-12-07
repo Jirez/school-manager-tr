@@ -51,6 +51,7 @@ const PersonnelReport = () => {
         {show && (
           <PdfViewer
             url={`reports/personnel-list-${enterpriseId}.pdf?params=${params}`}
+            title={t('label-personnelReport')}
           />
         )}
       </div>

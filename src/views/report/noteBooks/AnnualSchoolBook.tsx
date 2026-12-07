@@ -10,9 +10,9 @@ import { useBranchesQuery, useSchoolYearsQuery } from '@/gql/graphql'
 
 const AnnualSchoolBook = () => {
   const [values, setValues] = useState<{ [key: string]: any }>({
-    //competence: false,
-    //simplified: false,
-    //printingDate: moment()
+    // competence: false,
+    // simplified: false,
+    // printingDate: moment()
   })
   const { t } = useTranslation()
   const { enterpriseId } = useAuthentication()
@@ -76,6 +76,7 @@ const AnnualSchoolBook = () => {
             }.pdf?search=schoolYear:${values.schoolYear.id}${
               values.branch ? `,branch:${values.branch.id}` : ''
             }&title=Livret scolaire de la série ${values.branch.name}`}
+            title={t('sidebar.reports.studentList')}
           />
         )}
       </div>

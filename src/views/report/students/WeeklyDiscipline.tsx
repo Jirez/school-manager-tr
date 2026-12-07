@@ -45,6 +45,7 @@ const WeeklyDiscipline = () => {
             url={`reports/weekly-discipline-${enterpriseId}.pdf?search=clazz:${buildOptions(
               values.clazz,
             )}`}
+            title={t('label-weeklyDiscipline')}
           />
         )}
       </div>

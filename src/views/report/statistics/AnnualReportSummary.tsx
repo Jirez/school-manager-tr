@@ -41,6 +41,7 @@ const AnnualReportSummary = () => {
         {values.schoolYear && (
           <PdfViewer
             url={`reports/annual-report-summary-${enterpriseId}-${values.schoolYear.id}.pdf`}
+            title={t('label-annualReportSummary')}
           />
         )}
       </div>

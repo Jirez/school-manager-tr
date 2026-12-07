@@ -136,6 +136,7 @@ const FeePaymentSummary = () => {
                 : ''
             },${currentValues.search}&params=${params}
                 `}
+            title={t('sidebar.reports.studentPaymentSummary')}
           />
         )}
       </div>

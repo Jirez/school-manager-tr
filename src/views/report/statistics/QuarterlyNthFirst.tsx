@@ -15,7 +15,7 @@ const QuarterlyNthFirst = () => {
     last: false,
   })
   const debouncedValue = useDebounce(values.nth, { wait: 1000 })
-  //const [nth, setNth] = useState("5");
+  // const [nth, setNth] = useState("5");
   const { enterpriseId } = useAuthentication()
   const { t } = useTranslation()
 
@@ -68,6 +68,7 @@ const QuarterlyNthFirst = () => {
         {values.period && debouncedValue && (
           <PdfViewer
             url={`reports/quarterly-nth-first-${enterpriseId}-${values.period.id}.pdf?nth=${debouncedValue}&last=${values.last}&params=columnBorder:true,rowNumber:true,title:Liste des ${debouncedValue} premiers trimestriel`}
+            title={t('label-quarterlyNthFirst')}
           />
         )}
       </div>

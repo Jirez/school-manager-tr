@@ -112,6 +112,7 @@ const PaymentGroupReport = () => {
           <PdfViewer
             url={`reports/all-student-by-payment-group-${enterpriseId}.pdf?search=enterprise:${enterpriseId},${currentValues.search}&params=${params}
                 `}
+            title={t('label-studentsByPaymentGroup')}
           />
         )}
       </div>

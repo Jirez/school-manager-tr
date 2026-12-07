@@ -121,6 +121,7 @@ const FeePaymentDetail = () => {
                 : ''
             },${currentValues.search}&params=${params}
                 `}
+            title={t('sidebar.reports.studentPaymentDetail')}
           />
         ) : (
           <EmptyState>

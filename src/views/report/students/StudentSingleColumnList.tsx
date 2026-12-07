@@ -86,6 +86,7 @@ const StudentSingleColumnList = () => {
         {(!values.clazz || values.clazz?.length === 0) && values.showAll && (
           <PdfViewer
             url={`reports/${enterpriseId}-all-student-list-template.pdf?params=title:Liste des élèves`}
+            title={t('sidebar.reports.studentList')}
           />
         )}
       </div>

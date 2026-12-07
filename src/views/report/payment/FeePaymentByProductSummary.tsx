@@ -124,6 +124,7 @@ const FeePaymentByProductSummary = () => {
                 : ''
             },${currentValues.search}&params=${params}
                 `}
+            title={t('sidebar.reports.studentPaymentByProductSummary')}
           />
         )}
       </div>

@@ -66,6 +66,7 @@ const BlackNoteBook = () => {
         {values.clazz && values.subPeriod && (
           <PdfViewer
             url={`reports/${enterpriseId}-${values.subPeriod.id}-blank-note-book.pdf?search=clazz:${values.clazz.id}`}
+            title={t('sidebar.reports.studentList')}
           />
         )}
       </div>

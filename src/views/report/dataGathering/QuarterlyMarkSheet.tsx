@@ -59,11 +59,13 @@ const QuarterlyMarkSheetReport = () => {
             url={`reports/${enterpriseId}-all-multicolumn-quarterly-mark-sheet.pdf?classes=${buildOptions(
               values.clazz,
             )}&params=title:Fiches de notes`}
+            title={t('mark.sheet')}
           />
         )}
         {!values.clazz && values.showAll && (
           <PdfViewer
             url={`reports/${enterpriseId}-all-multicolumn-quarterly-mark-sheet.pdf?params=title:Fiches de note`}
+            title={t('mark.sheet')}
           />
         )}
       </div>

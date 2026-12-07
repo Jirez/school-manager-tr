@@ -49,6 +49,7 @@ const QuarterlyReportSummary = () => {
         {values.period ? (
           <PdfViewer
             url={`reports/quarterly-report-summary-${enterpriseId}-${values.period.id}.pdf`}
+            title={t('label-quarterlyReportSummary')}
           />
         ) : (
           <EmptyState>

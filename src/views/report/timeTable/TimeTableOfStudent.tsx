@@ -113,7 +113,7 @@ const TimeTableOfStudent = () => {
 
       {reportName ? (
         <PdfContainer>
-          <PdfViewer url={reportName} />
+          <PdfViewer url={reportName} title={t('label-timeTables')} />
         </PdfContainer>
       ) : (
         <PdfContainer>

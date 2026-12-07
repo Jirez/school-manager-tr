@@ -160,6 +160,7 @@ const LoginHistoryReport = () => {
                 ? `,user:${buildOptions(values.category)}`
                 : ''
             },${currentValues.search}&params=${params}`}
+            title={t('sidebar.reports.loginHistoryReport')}
           />
         </PdfContainer>
       )}

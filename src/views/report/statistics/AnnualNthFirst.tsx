@@ -15,7 +15,7 @@ const AnnualNthFirst = () => {
     last: false,
   })
   const debouncedValue = useDebounce(values.nth, { wait: 1000 })
-  //const [nth, setNth] = useState("5");
+  // const [nth, setNth] = useState("5");
   const { enterpriseId } = useAuthentication()
   const { t } = useTranslation()
 
@@ -65,6 +65,7 @@ const AnnualNthFirst = () => {
         {values.schoolYear && debouncedValue && (
           <PdfViewer
             url={`reports/${enterpriseId}-nth-first-${values.schoolYear.id}.pdf?nth=${debouncedValue}&last=${values.last}&params=columnBorder:true,rowNumber:true,title:Liste des ${debouncedValue} premiers annuel`}
+            title={t('label.annualNthFirst')}
           />
         )}
       </div>

@@ -12,7 +12,7 @@ const ExcludedStudents = () => {
     nth: '5',
     last: false,
   })
-  //const [nth, setNth] = useState("5");
+  // const [nth, setNth] = useState("5");
   const { enterpriseId } = useAuthentication()
   const { t } = useTranslation()
 
@@ -44,6 +44,7 @@ const ExcludedStudents = () => {
         {values.schoolYear && (
           <PdfViewer
             url={`reports/${enterpriseId}-excluded-${values.schoolYear.id}.pdf?params=columnBorder:true,rowNumber:true,title:Liste des élèves exclus`}
+            title={t('label.excludedStudents')}
           />
         )}
       </div>

@@ -74,7 +74,7 @@ const PaymentReport = () => {
               options={{
                 dateFormat: 'd/m/Y',
                 mode: 'range',
-                //defaultDate: [dayjs().toDate(), dayjs().toDate()],
+                // defaultDate: [dayjs().toDate(), dayjs().toDate()],
                 allowInput: true,
               }}
               className="md:col-span-4"
@@ -126,6 +126,7 @@ const PaymentReport = () => {
                 : ''
             },${currentValues.search}&params=${params}
                 `}
+            title={t('sidebar.reports.paymentReport')}
           />
         )}
       </div>

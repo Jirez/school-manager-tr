@@ -44,6 +44,7 @@ const TeacherDistributionLevel = () => {
         {values.level && (
           <PdfViewer
             url={`reports/teacher-distribution-level-${enterpriseId}.pdf?search=level:${values.level.id}`}
+            title={t('label-teachersDistribution')}
           />
         )}
       </div>

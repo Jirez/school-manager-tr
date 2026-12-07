@@ -492,7 +492,9 @@ const PdfViewer: FC<PdfViewerProps> = ({
     if (!reportData) return
     const a = document.createElement('a')
     a.href = reportData
-    const fileName = url.split('/').pop()?.split('?')[0] || 'report.pdf'
+    const fileName = title
+      ? `${title}.pdf`
+      : url.split('/').pop()?.split('?')[0] || 'report.pdf'
     a.download = fileName.endsWith('.pdf') ? fileName : `${fileName}.pdf`
     a.click()
   }

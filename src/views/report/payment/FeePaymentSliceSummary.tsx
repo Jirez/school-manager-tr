@@ -65,7 +65,7 @@ const FeePaymentSliceSummary = () => {
       <div className="w-full">
         <PageHeader
           title={t('sidebar.reports.studentPaymentSummary')}
-          //extra={<ReportButtons openModal={drawerAction.openModal} form={form} />}
+          // extra={<ReportButtons openModal={drawerAction.openModal} form={form} />}
           returnLink="/reports"
         />
       </div>
@@ -79,7 +79,7 @@ const FeePaymentSliceSummary = () => {
               options={{
                 dateFormat: 'd/m/Y',
                 mode: 'range',
-                //defaultDate: [dayjs().toDate(), dayjs().toDate()],
+                // defaultDate: [dayjs().toDate(), dayjs().toDate()],
                 allowInput: true,
               }}
               className="md:col-span-3"
@@ -144,6 +144,7 @@ const FeePaymentSliceSummary = () => {
                 : ''
             },${currentValues.search}&params=${params}
                 `}
+            title={t('sidebar.reports.studentPaymentSummary')}
           />
         )}
       </div>

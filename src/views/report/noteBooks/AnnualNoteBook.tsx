@@ -73,6 +73,7 @@ const AnnualNoteBook = () => {
         {values.clazz && values.schoolYear ? (
           <PdfViewer
             url={`reports/annual-note-book-${enterpriseId}-${values.clazz.id}-${values.schoolYear.id}.pdf`}
+            title={t('label-annualNoteBook')}
           />
         ) : (
           <EmptyState>

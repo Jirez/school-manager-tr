@@ -3,7 +3,7 @@ import { Form } from 'reactstrap'
 
 import PageHeader from '@/@core/components/ui/page-header'
 import { useAuthentication } from '@/hooks/useAuthentication'
-//import { getStudents } from '@queries/students';
+// import { getStudents } from '@queries/students';
 import ReportOptions from '../ReportOptions'
 import PdfViewer from '@/utils/PdfViewer'
 import { useForm } from 'react-hook-form'
@@ -75,7 +75,7 @@ const StudentPaymentDetailByDate = () => {
               options={{
                 dateFormat: 'd/m/Y',
                 mode: 'range',
-                //defaultDate: [dayjs().toDate(), dayjs().toDate()],
+                // defaultDate: [dayjs().toDate(), dayjs().toDate()],
                 allowInput: true,
               }}
               className="md:col-span-4"
@@ -127,6 +127,7 @@ const StudentPaymentDetailByDate = () => {
                 : ''
             },${currentValues.search}&params=${params}
                 `}
+            title={t('sidebar.reports.studentPaymentDetailByDate')}
           />
         )}
       </div>

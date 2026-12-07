@@ -109,6 +109,7 @@ const SchoolFeeReport = () => {
           <PdfViewer
             url={`reports/school-fee-report-${enterpriseId}.pdf?search=enterprise:${enterpriseId},${currentValues.search}&params=${params}
                 `}
+            title={t('label-schoolFeeReport')}
           />
         )}
       </div>

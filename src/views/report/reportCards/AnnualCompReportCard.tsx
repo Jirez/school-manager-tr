@@ -171,6 +171,7 @@ const AnnualCompReportCard = () => {
             }&sort=BY_MERIT&apc=${values.apc}&printingDate=${dayjs(
               values.printingDate,
             ).format('DD/MM/YYYY')}`}
+            title={t('sidebar.reports.annualCompReport')}
           />
         )}
       </div>

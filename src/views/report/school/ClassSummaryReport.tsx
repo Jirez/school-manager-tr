@@ -76,6 +76,7 @@ const ClassSummaryReport = () => {
             }.pdf?search=schoolYear:${values.schoolYear.id}${
               values.section ? ',section:' + values.section.id : ''
             }`}
+            title={m['sidebar.reports.classSummary']()}
           />
         ) : (
           <EmptyState>
