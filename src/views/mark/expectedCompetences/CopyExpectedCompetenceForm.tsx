@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import type { FC } from 'react'
 import { Form } from 'reactstrap'
 import { toast } from 'react-toastify'
@@ -18,7 +17,6 @@ import GraphQLError from '@/@core/components/errors/graphql-error'
 import {
   usePeriodBySchoolYearQuery,
   usePeriodsQuery,
-  useSchoolYearActiveQuery,
   useSchoolYearsQuery,
 } from '@/gql/graphql'
 import type { PeriodsQuery, SchoolYearsQuery } from '@/gql/graphql'
@@ -98,10 +96,6 @@ const CopyExpectedCompetenceForm: FC<BaseFormProps> = ({
   } = useSchoolYearsQuery({
     variables: { id: enterpriseId, removeArchived: false },
   })
-  const { data: activeSchoolYearData, error: activeSchoolYearError } =
-    useSchoolYearActiveQuery({
-      variables: { schoolId: enterpriseId },
-    })
 
   const { handleSubmit, setFieldValue, store, AppField } = useAppForm({
     defaultValues: {
@@ -168,17 +162,6 @@ const CopyExpectedCompetenceForm: FC<BaseFormProps> = ({
     variables: { id: enterpriseId },
   })
 
-  useEffect(() => {
-    const activeSchoolYear = activeSchoolYearData?.schoolYear
-    if (!activeSchoolYear) {
-      return
-    }
-
-    if (!values.sourceSchoolYear) {
-      setFieldValue('sourceSchoolYear', activeSchoolYear)
-    }
-  }, [activeSchoolYearData, setFieldValue, values.sourceSchoolYear])
-
   const schoolYears = schoolYearsData?.schoolYears ?? []
   const sourcePeriods = sourcePeriodsData?.periods ?? []
   const destinationPeriods = destinationPeriodsData?.periods ?? []
@@ -191,7 +174,6 @@ const CopyExpectedCompetenceForm: FC<BaseFormProps> = ({
       }}
     >
       {schoolYearsError && <GraphQLError error={schoolYearsError} />}
-      {activeSchoolYearError && <GraphQLError error={activeSchoolYearError} />}
       {sourcePeriodsError && <GraphQLError error={sourcePeriodsError} />}
       {destinationPeriodsError && (
         <GraphQLError error={destinationPeriodsError} />
