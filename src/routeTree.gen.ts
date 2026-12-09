@@ -118,6 +118,7 @@ import { Route as PrivateLayoutVerticalnoteCompetencesRouteImport } from './rout
 import { Route as PrivateLayoutVerticalnoteCouncilDecisionRouteImport } from './routes/_privateLayout/_vertical/(note)/council-decision'
 import { Route as PrivateLayoutVerticalnoteEvalCompetencesRouteImport } from './routes/_privateLayout/_vertical/(note)/eval-competences'
 import { Route as PrivateLayoutVerticalnoteEvalCompetencesSubjectRouteImport } from './routes/_privateLayout/_vertical/(note)/eval-competences-subject'
+import { Route as PrivateLayoutVerticalnoteExpectedCompetencesCopyRouteImport } from './routes/_privateLayout/_vertical/(note)/expected-competences-copy'
 import { Route as PrivateLayoutVerticalnoteNoteCalculationRouteImport } from './routes/_privateLayout/_vertical/(note)/note-calculation'
 import { Route as PrivateLayoutVerticalnoteQuarterlyAverageRouteImport } from './routes/_privateLayout/_vertical/(note)/quarterly-average'
 import { Route as PrivateLayoutVerticalnoteQuarterlyCompNoteRouteImport } from './routes/_privateLayout/_vertical/(note)/quarterly-comp-note'
@@ -842,6 +843,12 @@ const PrivateLayoutVerticalnoteEvalCompetencesSubjectRoute =
     path: '/eval-competences-subject',
     getParentRoute: () => PrivateLayoutVerticalRoute,
   } as any)
+const PrivateLayoutVerticalnoteExpectedCompetencesCopyRoute =
+  PrivateLayoutVerticalnoteExpectedCompetencesCopyRouteImport.update({
+    id: '/(note)/expected-competences-copy',
+    path: '/expected-competences-copy',
+    getParentRoute: () => PrivateLayoutVerticalRoute,
+  } as any)
 const PrivateLayoutVerticalnoteNoteCalculationRoute =
   PrivateLayoutVerticalnoteNoteCalculationRouteImport.update({
     id: '/(note)/note-calculation',
@@ -1424,6 +1431,7 @@ export interface FileRoutesByFullPath {
   '/council-decision': typeof PrivateLayoutVerticalnoteCouncilDecisionRoute
   '/eval-competences': typeof PrivateLayoutVerticalnoteEvalCompetencesRoute
   '/eval-competences-subject': typeof PrivateLayoutVerticalnoteEvalCompetencesSubjectRoute
+  '/expected-competences-copy': typeof PrivateLayoutVerticalnoteExpectedCompetencesCopyRoute
   '/note-calculation': typeof PrivateLayoutVerticalnoteNoteCalculationRoute
   '/quarterly-average': typeof PrivateLayoutVerticalnoteQuarterlyAverageRoute
   '/quarterly-comp-note': typeof PrivateLayoutVerticalnoteQuarterlyCompNoteRoute
@@ -1611,6 +1619,7 @@ export interface FileRoutesByTo {
   '/council-decision': typeof PrivateLayoutVerticalnoteCouncilDecisionRoute
   '/eval-competences': typeof PrivateLayoutVerticalnoteEvalCompetencesRoute
   '/eval-competences-subject': typeof PrivateLayoutVerticalnoteEvalCompetencesSubjectRoute
+  '/expected-competences-copy': typeof PrivateLayoutVerticalnoteExpectedCompetencesCopyRoute
   '/note-calculation': typeof PrivateLayoutVerticalnoteNoteCalculationRoute
   '/quarterly-average': typeof PrivateLayoutVerticalnoteQuarterlyAverageRoute
   '/quarterly-comp-note': typeof PrivateLayoutVerticalnoteQuarterlyCompNoteRoute
@@ -1802,6 +1811,7 @@ export interface FileRoutesById {
   '/_privateLayout/_vertical/(note)/council-decision': typeof PrivateLayoutVerticalnoteCouncilDecisionRoute
   '/_privateLayout/_vertical/(note)/eval-competences': typeof PrivateLayoutVerticalnoteEvalCompetencesRoute
   '/_privateLayout/_vertical/(note)/eval-competences-subject': typeof PrivateLayoutVerticalnoteEvalCompetencesSubjectRoute
+  '/_privateLayout/_vertical/(note)/expected-competences-copy': typeof PrivateLayoutVerticalnoteExpectedCompetencesCopyRoute
   '/_privateLayout/_vertical/(note)/note-calculation': typeof PrivateLayoutVerticalnoteNoteCalculationRoute
   '/_privateLayout/_vertical/(note)/quarterly-average': typeof PrivateLayoutVerticalnoteQuarterlyAverageRoute
   '/_privateLayout/_vertical/(note)/quarterly-comp-note': typeof PrivateLayoutVerticalnoteQuarterlyCompNoteRoute
@@ -1991,6 +2001,7 @@ export interface FileRouteTypes {
     | '/council-decision'
     | '/eval-competences'
     | '/eval-competences-subject'
+    | '/expected-competences-copy'
     | '/note-calculation'
     | '/quarterly-average'
     | '/quarterly-comp-note'
@@ -2178,6 +2189,7 @@ export interface FileRouteTypes {
     | '/council-decision'
     | '/eval-competences'
     | '/eval-competences-subject'
+    | '/expected-competences-copy'
     | '/note-calculation'
     | '/quarterly-average'
     | '/quarterly-comp-note'
@@ -2368,6 +2380,7 @@ export interface FileRouteTypes {
     | '/_privateLayout/_vertical/(note)/council-decision'
     | '/_privateLayout/_vertical/(note)/eval-competences'
     | '/_privateLayout/_vertical/(note)/eval-competences-subject'
+    | '/_privateLayout/_vertical/(note)/expected-competences-copy'
     | '/_privateLayout/_vertical/(note)/note-calculation'
     | '/_privateLayout/_vertical/(note)/quarterly-average'
     | '/_privateLayout/_vertical/(note)/quarterly-comp-note'
@@ -3227,6 +3240,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateLayoutVerticalnoteEvalCompetencesSubjectRouteImport
       parentRoute: typeof PrivateLayoutVerticalRoute
     }
+    '/_privateLayout/_vertical/(note)/expected-competences-copy': {
+      id: '/_privateLayout/_vertical/(note)/expected-competences-copy'
+      path: '/expected-competences-copy'
+      fullPath: '/expected-competences-copy'
+      preLoaderRoute: typeof PrivateLayoutVerticalnoteExpectedCompetencesCopyRouteImport
+      parentRoute: typeof PrivateLayoutVerticalRoute
+    }
     '/_privateLayout/_vertical/(note)/note-calculation': {
       id: '/_privateLayout/_vertical/(note)/note-calculation'
       path: '/note-calculation'
@@ -4011,6 +4031,7 @@ interface PrivateLayoutVerticalRouteChildren {
   PrivateLayoutVerticalnoteCouncilDecisionRoute: typeof PrivateLayoutVerticalnoteCouncilDecisionRoute
   PrivateLayoutVerticalnoteEvalCompetencesRoute: typeof PrivateLayoutVerticalnoteEvalCompetencesRoute
   PrivateLayoutVerticalnoteEvalCompetencesSubjectRoute: typeof PrivateLayoutVerticalnoteEvalCompetencesSubjectRoute
+  PrivateLayoutVerticalnoteExpectedCompetencesCopyRoute: typeof PrivateLayoutVerticalnoteExpectedCompetencesCopyRoute
   PrivateLayoutVerticalnoteNoteCalculationRoute: typeof PrivateLayoutVerticalnoteNoteCalculationRoute
   PrivateLayoutVerticalnoteQuarterlyAverageRoute: typeof PrivateLayoutVerticalnoteQuarterlyAverageRoute
   PrivateLayoutVerticalnoteQuarterlyCompNoteRoute: typeof PrivateLayoutVerticalnoteQuarterlyCompNoteRoute
@@ -4167,6 +4188,8 @@ const PrivateLayoutVerticalRouteChildren: PrivateLayoutVerticalRouteChildren = {
     PrivateLayoutVerticalnoteEvalCompetencesRoute,
   PrivateLayoutVerticalnoteEvalCompetencesSubjectRoute:
     PrivateLayoutVerticalnoteEvalCompetencesSubjectRoute,
+  PrivateLayoutVerticalnoteExpectedCompetencesCopyRoute:
+    PrivateLayoutVerticalnoteExpectedCompetencesCopyRoute,
   PrivateLayoutVerticalnoteNoteCalculationRoute:
     PrivateLayoutVerticalnoteNoteCalculationRoute,
   PrivateLayoutVerticalnoteQuarterlyAverageRoute:

@@ -35,3 +35,11 @@ query EvalCompBySubject($classId: Int!, $periodId: Int!, $subjectId: Int!) {
 mutation EvalCompSave($competences: [EvalCompInput!]!) {
   evalCompSave(competences: $competences)
 }
+
+mutation EvalCompCopy($schoolId: Int!, $fromPeriodId: Int!, $toPeriodId: Int!) {
+  evalCompCopy(
+    schoolId: $schoolId
+    fromPeriodId: $fromPeriodId
+    toPeriodId: $toPeriodId
+  )
+}

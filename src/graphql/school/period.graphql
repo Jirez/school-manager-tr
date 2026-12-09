@@ -20,6 +20,12 @@ query Periods($id: Int!) {
   }
 }
 
+query PeriodBySchoolYear($id: Int!) {
+  periods: findPeriodsBySchoolYearId(schoolYearId: $id) {
+    ...periodFields
+  }
+}
+
 mutation PeriodSave($period: PeriodInput) {
   period: storePeriod(period: $period) {
     ...periodFields

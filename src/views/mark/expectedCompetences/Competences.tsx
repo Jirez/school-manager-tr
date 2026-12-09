@@ -93,7 +93,7 @@ const Competences = () => {
                   getOptionValue={({ id }) => id}
                   value={clazz}
                   components={{ Option: classOptions }}
-                  //formId="clazz"
+                  // formId="clazz"
                   placeholder="Sélectionnez une classe"
                 />
               )}

@@ -3186,6 +3186,7 @@ export type Mutation = {
   competenceLevelSave?: Maybe<Scalars['Boolean']['output']>;
   competenceSave?: Maybe<Competence>;
   competenceUpdate?: Maybe<Competence>;
+  copyExpectedCompetence?: Maybe<Array<ExpectedCompetence>>;
   createPost?: Maybe<Post>;
   customerCategoryDeleteById?: Maybe<Scalars['Boolean']['output']>;
   customerCategorySave?: Maybe<CustomerCategory>;
@@ -3283,6 +3284,7 @@ export type Mutation = {
   enableSchoolSection?: Maybe<SchoolSection>;
   enableSubject?: Maybe<Subject>;
   enableSubjectDepartment?: Maybe<SubjectDepartment>;
+  evalCompCopy?: Maybe<Scalars['Boolean']['output']>;
   evalCompSave?: Maybe<Scalars['Boolean']['output']>;
   /** evalTypeUpdate(type: EvalTypeInput!): Boolean */
   evalTypeDeleteById?: Maybe<Scalars['Boolean']['output']>;
@@ -3739,6 +3741,13 @@ export type MutationCompetenceSaveArgs = {
 
 export type MutationCompetenceUpdateArgs = {
   competence: CompetenceUpdateInput;
+};
+
+
+export type MutationCopyExpectedCompetenceArgs = {
+  fromPeriodId: Scalars['Int']['input'];
+  schoolId: Scalars['Int']['input'];
+  toPeriodId: Scalars['Int']['input'];
 };
 
 
@@ -4230,6 +4239,13 @@ export type MutationEnableSubjectArgs = {
 
 export type MutationEnableSubjectDepartmentArgs = {
   id: Scalars['Int']['input'];
+};
+
+
+export type MutationEvalCompCopyArgs = {
+  fromPeriodId: Scalars['Int']['input'];
+  schoolId: Scalars['Int']['input'];
+  toPeriodId: Scalars['Int']['input'];
 };
 
 
@@ -6425,6 +6441,7 @@ export type Query = {
   findPeopleByEnterprise?: Maybe<Array<Person>>;
   findPeopleWithoutAccount?: Maybe<Array<Person>>;
   findPeriod?: Maybe<Array<Period>>;
+  findPeriodsBySchoolYearId?: Maybe<Array<Period>>;
   findPersonnel?: Maybe<Array<Personnel>>;
   findPrimarySequentialNote?: Maybe<Array<PrimarySequentialNote>>;
   findPrimarySequentialNoteForm?: Maybe<Array<PrimarySequentialNoteForm>>;
@@ -7416,6 +7433,11 @@ export type QueryFindPeopleWithoutAccountArgs = {
 
 export type QueryFindPeriodArgs = {
   id: Scalars['Int']['input'];
+};
+
+
+export type QueryFindPeriodsBySchoolYearIdArgs = {
+  schoolYearId: Scalars['Int']['input'];
 };
 
 
@@ -11268,6 +11290,15 @@ export type EvalCompSaveMutationVariables = Exact<{
 
 export type EvalCompSaveMutation = { __typename?: 'Mutation', evalCompSave?: boolean | null };
 
+export type EvalCompCopyMutationVariables = Exact<{
+  schoolId: Scalars['Int']['input'];
+  fromPeriodId: Scalars['Int']['input'];
+  toPeriodId: Scalars['Int']['input'];
+}>;
+
+
+export type EvalCompCopyMutation = { __typename?: 'Mutation', evalCompCopy?: boolean | null };
+
 export type ExpectedCompetenceFieldsFragment = { __typename?: 'ExpectedCompetence', competence?: string | null, expectedCompetencePK?: { __typename?: 'ExpectedCompetencePK', classId: number, periodId: number, subjectId: number } | null, subject?: { __typename?: 'Subject', id: number, code?: string | null, name: string } | null };
 
 export type ExpectedCompetencesQueryVariables = Exact<{
@@ -11284,6 +11315,15 @@ export type ExpectedCompetencesSaveMutationVariables = Exact<{
 
 
 export type ExpectedCompetencesSaveMutation = { __typename?: 'Mutation', expectedCompetence?: Array<{ __typename?: 'ExpectedCompetence', competence?: string | null, expectedCompetencePK?: { __typename?: 'ExpectedCompetencePK', classId: number, periodId: number, subjectId: number } | null, subject?: { __typename?: 'Subject', id: number, code?: string | null, name: string } | null }> | null };
+
+export type CopyExpectedCompetencesMutationVariables = Exact<{
+  schoolId: Scalars['Int']['input'];
+  fromPeriodId: Scalars['Int']['input'];
+  toPeriodId: Scalars['Int']['input'];
+}>;
+
+
+export type CopyExpectedCompetencesMutation = { __typename?: 'Mutation', expectedCompetence?: Array<{ __typename?: 'ExpectedCompetence', competence?: string | null, expectedCompetencePK?: { __typename?: 'ExpectedCompetencePK', classId: number, periodId: number, subjectId: number } | null, subject?: { __typename?: 'Subject', id: number, code?: string | null, name: string } | null }> | null };
 
 export type QuarterlyCompNotesQueryVariables = Exact<{
   classId: Scalars['Int']['input'];
@@ -13745,6 +13785,13 @@ export type PeriodsQueryVariables = Exact<{
 
 
 export type PeriodsQuery = { __typename?: 'Query', periods?: Array<{ __typename?: 'Period', id: number, numberOrder: number, label: string, label2?: string | null, startDate?: string | null, endDate?: string | null, message?: string | null, message2?: string | null, coefficient?: number | null, schoolYear?: { __typename?: 'SchoolYear', id: number, label: string } | null }> | null };
+
+export type PeriodBySchoolYearQueryVariables = Exact<{
+  id: Scalars['Int']['input'];
+}>;
+
+
+export type PeriodBySchoolYearQuery = { __typename?: 'Query', periods?: Array<{ __typename?: 'Period', id: number, numberOrder: number, label: string, label2?: string | null, startDate?: string | null, endDate?: string | null, message?: string | null, message2?: string | null, coefficient?: number | null, schoolYear?: { __typename?: 'SchoolYear', id: number, label: string } | null }> | null };
 
 export type PeriodSaveMutationVariables = Exact<{
   period?: InputMaybe<PeriodInput>;
@@ -18741,6 +18788,23 @@ export function useEvalCompSaveMutation(baseOptions?: Apollo.MutationHookOptions
 export type EvalCompSaveMutationHookResult = ReturnType<typeof useEvalCompSaveMutation>;
 export type EvalCompSaveMutationResult = Apollo.MutationResult<EvalCompSaveMutation>;
 export type EvalCompSaveMutationOptions = Apollo.BaseMutationOptions<EvalCompSaveMutation, EvalCompSaveMutationVariables>;
+export const EvalCompCopyDocument = gql`
+    mutation EvalCompCopy($schoolId: Int!, $fromPeriodId: Int!, $toPeriodId: Int!) {
+  evalCompCopy(
+    schoolId: $schoolId
+    fromPeriodId: $fromPeriodId
+    toPeriodId: $toPeriodId
+  )
+}
+    `;
+export type EvalCompCopyMutationFn = Apollo.MutationFunction<EvalCompCopyMutation, EvalCompCopyMutationVariables>;
+export function useEvalCompCopyMutation(baseOptions?: Apollo.MutationHookOptions<EvalCompCopyMutation, EvalCompCopyMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<EvalCompCopyMutation, EvalCompCopyMutationVariables>(EvalCompCopyDocument, options);
+      }
+export type EvalCompCopyMutationHookResult = ReturnType<typeof useEvalCompCopyMutation>;
+export type EvalCompCopyMutationResult = Apollo.MutationResult<EvalCompCopyMutation>;
+export type EvalCompCopyMutationOptions = Apollo.BaseMutationOptions<EvalCompCopyMutation, EvalCompCopyMutationVariables>;
 export const ExpectedCompetencesDocument = gql`
     query ExpectedCompetences($classId: Int!, $periodId: Int!) {
   expectedCompetences: findExpectedCompetence(
@@ -18785,6 +18849,25 @@ export function useExpectedCompetencesSaveMutation(baseOptions?: Apollo.Mutation
 export type ExpectedCompetencesSaveMutationHookResult = ReturnType<typeof useExpectedCompetencesSaveMutation>;
 export type ExpectedCompetencesSaveMutationResult = Apollo.MutationResult<ExpectedCompetencesSaveMutation>;
 export type ExpectedCompetencesSaveMutationOptions = Apollo.BaseMutationOptions<ExpectedCompetencesSaveMutation, ExpectedCompetencesSaveMutationVariables>;
+export const CopyExpectedCompetencesDocument = gql`
+    mutation CopyExpectedCompetences($schoolId: Int!, $fromPeriodId: Int!, $toPeriodId: Int!) {
+  expectedCompetence: copyExpectedCompetence(
+    schoolId: $schoolId
+    fromPeriodId: $fromPeriodId
+    toPeriodId: $toPeriodId
+  ) {
+    ...expectedCompetenceFields
+  }
+}
+    ${ExpectedCompetenceFieldsFragmentDoc}`;
+export type CopyExpectedCompetencesMutationFn = Apollo.MutationFunction<CopyExpectedCompetencesMutation, CopyExpectedCompetencesMutationVariables>;
+export function useCopyExpectedCompetencesMutation(baseOptions?: Apollo.MutationHookOptions<CopyExpectedCompetencesMutation, CopyExpectedCompetencesMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CopyExpectedCompetencesMutation, CopyExpectedCompetencesMutationVariables>(CopyExpectedCompetencesDocument, options);
+      }
+export type CopyExpectedCompetencesMutationHookResult = ReturnType<typeof useCopyExpectedCompetencesMutation>;
+export type CopyExpectedCompetencesMutationResult = Apollo.MutationResult<CopyExpectedCompetencesMutation>;
+export type CopyExpectedCompetencesMutationOptions = Apollo.BaseMutationOptions<CopyExpectedCompetencesMutation, CopyExpectedCompetencesMutationVariables>;
 export const QuarterlyCompNotesDocument = gql`
     query QuarterlyCompNotes($classId: Int!, $periodId: Int!, $subjectId: Int!, $schoolId: Int!) {
   quarterlyCompNote(
@@ -25786,6 +25869,32 @@ export type PeriodsQueryHookResult = ReturnType<typeof usePeriodsQuery>;
 export type PeriodsLazyQueryHookResult = ReturnType<typeof usePeriodsLazyQuery>;
 export type PeriodsSuspenseQueryHookResult = ReturnType<typeof usePeriodsSuspenseQuery>;
 export type PeriodsQueryResult = Apollo.QueryResult<PeriodsQuery, PeriodsQueryVariables>;
+export const PeriodBySchoolYearDocument = gql`
+    query PeriodBySchoolYear($id: Int!) {
+  periods: findPeriodsBySchoolYearId(schoolYearId: $id) {
+    ...periodFields
+  }
+}
+    ${PeriodFieldsFragmentDoc}`;
+export function usePeriodBySchoolYearQuery(baseOptions: Apollo.QueryHookOptions<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables> & ({ variables: PeriodBySchoolYearQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables>(PeriodBySchoolYearDocument, options);
+      }
+export function usePeriodBySchoolYearLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables>(PeriodBySchoolYearDocument, options);
+        }
+// @ts-ignore
+export function usePeriodBySchoolYearSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables>): Apollo.UseSuspenseQueryResult<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables>;
+export function usePeriodBySchoolYearSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables>): Apollo.UseSuspenseQueryResult<PeriodBySchoolYearQuery | undefined, PeriodBySchoolYearQueryVariables>;
+export function usePeriodBySchoolYearSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables>(PeriodBySchoolYearDocument, options);
+        }
+export type PeriodBySchoolYearQueryHookResult = ReturnType<typeof usePeriodBySchoolYearQuery>;
+export type PeriodBySchoolYearLazyQueryHookResult = ReturnType<typeof usePeriodBySchoolYearLazyQuery>;
+export type PeriodBySchoolYearSuspenseQueryHookResult = ReturnType<typeof usePeriodBySchoolYearSuspenseQuery>;
+export type PeriodBySchoolYearQueryResult = Apollo.QueryResult<PeriodBySchoolYearQuery, PeriodBySchoolYearQueryVariables>;
 export const PeriodSaveDocument = gql`
     mutation PeriodSave($period: PeriodInput) {
   period: storePeriod(period: $period) {

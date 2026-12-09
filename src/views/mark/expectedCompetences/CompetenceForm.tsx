@@ -34,7 +34,7 @@ const CompetenceForm: FC<CompetenceFormProps> = ({
   })
 
   const onSubmit: SubmitHandler<FormValues> = (values) => {
-    //formatting items
+    // formatting items
     const items = values.items
       .filter((item: any) => itemValid(item))
       .map((item: any) => {
@@ -53,7 +53,7 @@ const CompetenceForm: FC<CompetenceFormProps> = ({
       return
     }
 
-    //console.log(items)
+    // console.log(items)
 
     action({
       variables: {
@@ -61,7 +61,7 @@ const CompetenceForm: FC<CompetenceFormProps> = ({
       },
     })
       .then(async ({ data }) => {
-        //form.resetFields();
+        // form.resetFields();
         toast.success(`Compétences enregistrées`, { ...TOAST_OPTIONS })
         document.getElementById('displayStudentName')!.innerText = ''
         messageService.sendMessage('expectedCompetence', true)
@@ -136,7 +136,7 @@ const CompetenceForm: FC<CompetenceFormProps> = ({
               </td>
 
               <td>
-                {/*<FormItem name={[field.name, "competence"]} rules={[
+                {/* <FormItem name={[field.name, "competence"]} rules={[
                                 {required: false, message: "La compétence est obligatoire"},
                                 //{pattern: /^(?:[1-9]|0[1-9]|1[0-9]|20)$/, message: 'Note invalide'},
                                 {

@@ -3,6 +3,7 @@ import { ANNUAL_NOTES } from '@/utils/constants'
 import { Circle } from 'react-feather'
 import { ClipboardCheck } from 'lucide-react'
 import NavIcon from './NavIcon'
+import { m } from '@/paraglide/messages'
 
 // ** Roles Allowed : ROLE_SUPER_ADMIN, ROLE_AMIN, ROLE_ENSEIGNANT, ROLE_AJOUT_NOTE
 export default [
@@ -34,6 +35,13 @@ export default [
         icon: <Circle size={12} />,
         navLink: '/competences',
       }, */
+      {
+        id: 'copyExpectedCompetences',
+        title: m.action_copyExpectedCompetences(),
+        icon: <Circle size={12} />,
+        navLink: '/expected-competences-copy',
+        resource: 'config',
+      },
       {
         id: 'quarterly-comp-notes',
         title: 'sidebar.marks.quarterlyCompNotes',
