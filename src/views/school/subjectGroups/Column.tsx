@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Dispatch, FC, SetStateAction } from 'react'
 import { useDroppable } from '@dnd-kit/react'
 import styled from 'styled-components'
@@ -229,7 +229,16 @@ const Column: FC<ColumnProps> = ({ columnId, column, columns, setColumns }) => {
   const { ref, isDropTarget } = useDroppable({
     id: columnId,
     accept: 'subject',
+    // Columns should lose against their own items so that dropping on an item
+    // inserts at the right position instead of always at the end of the column.
+    collisionPriority: 1, // CollisionPriority.Low
   })
+
+  useEffect(() => {
+    // Keep the local editing state in sync when the column is rebuilt
+    // (e.g. when the selected branch changes).
+    setTitle(column.name)
+  }, [column.name])
 
   const handleNameChange = () => {
     if (title.trim()) {

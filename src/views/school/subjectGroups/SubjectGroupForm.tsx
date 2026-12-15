@@ -1,11 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
-import type { Dispatch, FC, SetStateAction } from 'react'
+import type { FC } from 'react'
 import { v4 as uuid } from 'uuid'
-import { produce } from 'immer'
 import { move } from '@dnd-kit/helpers'
-import type { DragEndEvent } from '@dnd-kit/react'
+import type { DragEndEvent, DragOverEvent } from '@dnd-kit/react'
 import { DragDropProvider } from '@dnd-kit/react'
-import { useApolloClient } from '@apollo/client'
 import styled from 'styled-components'
 import {
   Button,
@@ -32,11 +30,7 @@ import { preventSubmitting } from '@/utils/helpers'
 import ActionButtons from '@/@core/components/ui/forms/action-buttons'
 import type { NiceModalHandler } from '@ebay/nice-modal-react'
 import { TOAST_OPTIONS } from '@/utils/constants'
-import {
-  BranchCreatedDocument,
-  SubjectsNotInGroupDocument,
-  useBranchesQuery,
-} from '@/gql/graphql'
+import { BranchCreatedDocument, useBranchesQuery } from '@/gql/graphql'
 import FormSection from '@/@core/components/ui/forms/form-section'
 import StickyActions from '@/@core/components/ui/forms/sticky-actions'
 
@@ -247,13 +241,57 @@ const EmptyStateMessage = styled.div`
   }
 `
 
-const onDragEnd = (
-  event: DragEndEvent,
+const AVAILABLE_COLUMN_ID = '0'
+
+const createColumns = (
+  groups: SubjectGroupFormProps['groups'],
+  subjects: any[],
+  branchId: number | null,
+): Record<string, any> => {
+  const columns: Record<string, any> = {
+    [AVAILABLE_COLUMN_ID]: {
+      id: null,
+      name: 'Matières disponibles',
+      items: subjects,
+    },
+  }
+
+  // Only reuse the persisted groups when the current branch is the one those
+  // groups belong to. Switching branch must not carry foreign subjects over.
+  const useExistingGroups =
+    groups != null && branchId != null && Number(groups.branch?.id) === branchId
+
+  if (useExistingGroups) {
+    for (const group of groups.subjectGroups ?? []) {
+      columns[uuid()] = {
+        id: group.id,
+        name: group.name,
+        items: (group.subjectGroupItemCollection ?? []).map((item: any) => ({
+          ...item.subject,
+        })),
+      }
+    }
+  } else {
+    columns[uuid()] = { id: null, name: 'Groupe 1', items: [] }
+    columns[uuid()] = { id: null, name: 'Groupe 2', items: [] }
+  }
+
+  return columns
+}
+
+// Applies a drag operation to the column state.
+// Returns the same object when nothing changed so React can bail out of the
+// re-render (and so we never create needless new arrays during the drag).
+const moveColumns = (
   columns: Record<string, any>,
-  setColumns: Dispatch<SetStateAction<Record<string, any>>>,
-) => {
-  if (event.canceled || !event.operation.source || !event.operation.target) {
-    return
+  event: DragOverEvent | DragEndEvent,
+): Record<string, any> => {
+  if (
+    ('canceled' in event && event.canceled) ||
+    !event.operation.source ||
+    !event.operation.target
+  ) {
+    return columns
   }
 
   const itemsByColumn = Object.fromEntries(
@@ -264,14 +302,25 @@ const onDragEnd = (
   )
   const movedItemsByColumn = move(itemsByColumn, event)
 
-  setColumns((cols: any) =>
-    Object.fromEntries(
-      Object.entries(cols).map(([columnId, column]: [string, any]) => [
-        columnId,
-        { ...column, items: movedItemsByColumn[columnId] },
-      ]),
-    ),
+  const changed = Object.keys(columns).some(
+    (columnId) =>
+      (movedItemsByColumn[columnId] ?? columns[columnId].items) !==
+      columns[columnId].items,
   )
+
+  if (!changed) {
+    return columns
+  }
+
+  const nextColumns = Object.fromEntries(
+    Object.entries(columns).map(([columnId, column]: [string, any]) => {
+      const items = movedItemsByColumn[columnId] ?? column.items
+
+      return [columnId, items === column.items ? column : { ...column, items }]
+    }),
+  )
+
+  return nextColumns
 }
 
 interface SubjectGroupFormProps extends BaseFormProps {
@@ -288,33 +337,17 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
   )
   const { groups } = props
   const { enterpriseId } = useAuthentication()
-  const client = useApolloClient()
   const { t } = useTranslation()
   const inputRef = useRef<HTMLInputElement>(null)
+  const previousColumnsRef = useRef<Record<string, any>>({})
 
   const { data, loading, subscribeToMore } = useBranchesQuery({
     variables: { id: enterpriseId },
   })
 
-  const initialData = {
-    [0]: {
-      id: null,
-      name: 'Matières disponibles',
-      items: subjects,
-    },
-    [uuid()]: {
-      id: null,
-      name: 'Groupe 1',
-      items: [],
-    },
-    [uuid()]: {
-      id: null,
-      name: 'Groupe 2',
-      items: [],
-    },
-  }
-
-  const [columns, setColumns] = useState<Record<string, any>>(initialData)
+  const [columns, setColumns] = useState<Record<string, any>>(() =>
+    createColumns(groups, subjects, branchId),
+  )
   const [title, setTitle] = useState<string>('')
   const [showModal, setShowModal] = useState(false)
 
@@ -331,58 +364,34 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
   })
 
   useEffect(() => {
-    const updateSubject = async () => {
-      if (!branchId) return
-      const { data } = await client.query({
-        query: SubjectsNotInGroupDocument,
-        variables: { id: Number(branchId) },
-        fetchPolicy: 'no-cache',
-      })
-
-      setColumns((cols) => {
-        return produce(cols, (draft: any) => {
-          draft[0].items = data ? data.subjects : []
-        })
-      })
-    }
-
-    updateSubject().catch((error) => console.log(error))
-  }, [branchId, client])
-
-  useEffect(() => {
-    if (groups) {
-      const { subjectGroups } = groups
-      let updateInitialData: any = {
-        [0]: {
-          id: null,
-          name: 'Matières disponibles',
-          items: subjects,
-        },
-      }
-
-      for (let i = 0; i < subjectGroups.length; i++) {
-        updateInitialData = {
-          ...updateInitialData,
-          [uuid()]: {
-            id: subjectGroups[i].id,
-            name: subjectGroups[i].name,
-            items: subjectGroups[i].subjectGroupItemCollection.map(
-              (item: any) => ({
-                id: item.subject.id,
-                name: item.subject.name,
-              }),
-            ),
-          },
-        }
-      }
-
-      setColumns(updateInitialData)
-    }
+    // Rebuild the board whenever the source data changes (branch, groups or
+    // available subjects). The available subjects are fetched by
+    // `useSubjectNotInGroup`, so there is no need to query them again here.
+    setColumns(createColumns(groups, subjects, branchId))
 
     // set drawer size
     const root = document.documentElement
     root.style.setProperty('--offcanvas-width', '100%')
-  }, [groups, subjects])
+  }, [branchId, groups, subjects])
+
+  const handleDragStart = () => {
+    // Snapshot the state so a canceled drag can be reverted.
+    previousColumnsRef.current = columns
+  }
+
+  const handleDragOver = (event: DragOverEvent) => {
+    // Apply the move optimistically while dragging. Applying it only on
+    // drag end lets @dnd-kit reorder the DOM nodes first, after which React's
+    // reconciliation tries to remove a node that is no longer a child of its
+    // previous parent ("Node.removeChild: ... not a child of this node").
+    setColumns((cols) => moveColumns(cols, event))
+  }
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    if (event.canceled) {
+      setColumns(previousColumnsRef.current)
+    }
+  }
 
   const onSubmit = (
     event: React.FormEvent<HTMLFormElement>,
@@ -393,7 +402,7 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
 
     return handleSubmit(async (values) => {
       let columnsToSave = Object.entries(columns)
-        .filter(([columnId]) => columnId !== '0')
+        .filter(([columnId]) => columnId !== AVAILABLE_COLUMN_ID)
         .map(([, column]) => column)
 
       columnsToSave = columnsToSave.filter(({ items }) => items.length > 0)
@@ -411,7 +420,9 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
           numberOrder: numberOrder++,
           branchId: Number(values.branchId.id),
           name: value.name,
-          id: Number(value.id),
+          // New groups have no id yet: omit it instead of sending `Number(null)`
+          // (0), which the API could interpret as an existing group.
+          id: value.id == null ? undefined : Number(value.id),
           subjectGroupItemCollection: value.items.map((item: any) => {
             return {
               subjectGroupItemPK: {
@@ -530,7 +541,9 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
             {branchId ? (
               <>
                 <DragDropProvider
-                  onDragEnd={(event) => onDragEnd(event, columns, setColumns)}
+                  onDragStart={handleDragStart}
+                  onDragOver={handleDragOver}
+                  onDragEnd={handleDragEnd}
                 >
                   {Object.entries(columns).map(([columnId, column]) => (
                     <Column
@@ -587,7 +600,7 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
         unmountOnClose
         className="modal-dialog-centered"
         zIndex={1065}
-        onOpened={() => inputRef?.current?.focus()}
+        onOpened={() => inputRef.current?.focus()}
       >
         <StyledModalHeader toggle={handleCloseModal}>
           Créer un nouveau groupe

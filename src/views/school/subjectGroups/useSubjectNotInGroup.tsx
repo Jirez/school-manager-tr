@@ -9,26 +9,37 @@ export const useSubjectNotInGroup = (branchId: number | null) => {
   const [subjects, setSubjects] = useState([])
   const client = useApolloClient()
 
-  const findSubjects = async (branchId: number) => {
-    const { data } = await client.query({
-      query: SubjectsNotInGroupDocument,
-      variables: { id: Number(branchId) },
-      fetchPolicy: 'no-cache',
+  useEffect(() => {
+    if (!branchId) {
+      setSubjects([])
+      return
+    }
+
+    let active = true
+
+    const findSubjects = async () => {
+      const { data } = await client.query({
+        query: SubjectsNotInGroupDocument,
+        variables: { id: Number(branchId) },
+        fetchPolicy: 'no-cache',
+      })
+
+      // Ignore a response that arrives after the branch changed again.
+      if (active) {
+        setSubjects(data?.subjects ?? [])
+      }
+    }
+
+    findSubjects().catch((error) => {
+      if (!active) return
+      setSubjects([])
+      toast.error(formatError(error))
     })
 
-    if (data && data.subjects) {
-      setSubjects(data.subjects)
+    return () => {
+      active = false
     }
-  }
-
-  useEffect(() => {
-    if (branchId) {
-      findSubjects(branchId).catch((error) => {
-        setSubjects([])
-        toast.error(formatError(error))
-      })
-    }
-  }, [branchId])
+  }, [branchId, client])
 
   return subjects
 }
