@@ -82,7 +82,7 @@ const DraggableItem: FC<DraggableItemProps> = ({
   isDragDisabled = false,
 }) => {
   const { ref, isDragging } = useSortable({
-    id: String(item.id),
+    id: item.id,
     index,
     group: columnId,
     type: 'subject',
