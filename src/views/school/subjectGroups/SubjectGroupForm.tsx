@@ -30,7 +30,12 @@ import { preventSubmitting } from '@/utils/helpers'
 import ActionButtons from '@/@core/components/ui/forms/action-buttons'
 import type { NiceModalHandler } from '@ebay/nice-modal-react'
 import { TOAST_OPTIONS } from '@/utils/constants'
-import { BranchCreatedDocument, useBranchesQuery } from '@/gql/graphql'
+import {
+  BranchCreatedDocument,
+  useBranchesQuery,
+  useSubjectGroupSaveMutation,
+} from '@/gql/graphql'
+import type { SubjectGroupInput, SubjectGroupUpdateInput } from '@/gql/graphql'
 import FormSection from '@/@core/components/ui/forms/form-section'
 import StickyActions from '@/@core/components/ui/forms/sticky-actions'
 
@@ -326,18 +331,19 @@ const moveColumns = (
 interface SubjectGroupFormProps extends BaseFormProps {
   groups?: { [key: string]: any }
   modal?: NiceModalHandler
+  editing?: boolean
 }
 
 const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
   const [branchId, setBranchId] = useState(
     props.groups ? Number(props.groups.branch.id) : null,
   )
-  const subjects = useSubjectNotInGroup(
-    props.groups ? Number(props.groups.branch.id) : null,
-  )
+  const { subjects, loading: subjectsLoading } = useSubjectNotInGroup(branchId)
   const { groups } = props
   const { enterpriseId } = useAuthentication()
   const { t } = useTranslation()
+  const [saveSubjectGroup, { loading: creatingGroup }] =
+    useSubjectGroupSaveMutation()
   const inputRef = useRef<HTMLInputElement>(null)
   const previousColumnsRef = useRef<Record<string, any>>({})
 
@@ -355,7 +361,7 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
     control,
     handleSubmit,
     setValue,
-    formState: { isDirty },
+    formState: { isDirty, isSubmitting },
   } = useForm<any>({
     mode: 'onBlur',
     defaultValues: {
@@ -400,14 +406,17 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
     event.preventDefault()
     event.stopPropagation()
 
-    return handleSubmit(async (values) => {
-      let columnsToSave = Object.entries(columns)
-        .filter(([columnId]) => columnId !== AVAILABLE_COLUMN_ID)
-        .map(([, column]) => column)
+    return handleSubmit(async () => {
+      if (!branchId || !Number.isInteger(branchId)) {
+        toast.error('Veuillez sélectionner une filière')
+        return
+      }
 
-      columnsToSave = columnsToSave.filter(({ items }) => items.length > 0)
+      const columnsToSave = Object.entries(columns).filter(
+        ([columnId]) => columnId !== AVAILABLE_COLUMN_ID,
+      )
 
-      if (columnsToSave.length === 0) {
+      if (!columnsToSave.some(([, column]) => column.items.length > 0)) {
         toast.error('Veuillez spécifier les groupes à enregistrer')
         return
       }
@@ -415,44 +424,77 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
       let numberOrder = 1
       let position = 1
 
-      const subjectGroups = columnsToSave.map((value) => {
-        return {
-          numberOrder: numberOrder++,
-          branchId: Number(values.branchId.id),
-          name: value.name,
-          // New groups have no id yet: omit it instead of sending `Number(null)`
-          // (0), which the API could interpret as an existing group.
-          id: value.id == null ? undefined : Number(value.id),
-          subjectGroupItemCollection: value.items.map((item: any) => {
-            return {
-              subjectGroupItemPK: {
-                subjectId: Number(item.id),
-              },
-              position: position++,
-            }
-          }),
-        }
-      })
-
-      props
-        .action({
-          variables: {
-            group: {
-              subjectGroups: subjectGroups,
-              id: Number(values.branchId.id),
-            },
+      const subjectGroups: Array<{
+        columnId: string
+        group: SubjectGroupInput
+      }> = columnsToSave
+        .filter(
+          ([, column]) =>
+            column.items.length > 0 || (props.editing && column.id != null),
+        )
+        .map(([columnId, value]) => ({
+          columnId,
+          group: {
+            numberOrder: numberOrder++,
+            branchId,
+            name: value.name,
+            ...(value.id == null ? {} : { id: Number(value.id) }),
+            subjectGroupItemCollection: value.items.map((item: any) => {
+              return {
+                subjectGroupItemPK: {
+                  subjectId: Number(item.id),
+                },
+                position: position++,
+              }
+            }),
           },
-        })
-        .then(async () => {
-          toast.success(`Groupes enregistrés`, { ...TOAST_OPTIONS })
+        }))
 
-          if (close) {
-            props.modal?.hide()
+      try {
+        if (props.editing) {
+          const existingGroups = subjectGroups
+            .map(({ group }) => group)
+            .filter(
+              (group): group is SubjectGroupUpdateInput => group.id != null,
+            )
+
+          if (existingGroups.length > 0) {
+            await props.action({
+              variables: {
+                group: { id: branchId, subjectGroups: existingGroups },
+              },
+            })
           }
-        })
-        .catch((error) => {
-          toast.error(`Impossible d'ajouter les groupes: ${formatError(error)}`)
-        })
+
+          for (const { columnId, group } of subjectGroups) {
+            if (group.id != null) continue
+
+            const { data } = await saveSubjectGroup({ variables: { group } })
+            const id = data?.subjectGroup?.id
+            if (id == null) throw new Error('Le groupe créé est introuvable')
+
+            // Retain the ID so a retry updates a group already created.
+            setColumns((current) => ({
+              ...current,
+              [columnId]: { ...current[columnId], id },
+            }))
+          }
+        } else {
+          await props.action({
+            variables: {
+              group: {
+                id: branchId,
+                subjectGroups: subjectGroups.map(({ group }) => group),
+              },
+            },
+          })
+        }
+
+        toast.success(`Groupes enregistrés`, { ...TOAST_OPTIONS })
+        if (close) props.modal?.hide()
+      } catch (error) {
+        toast.error(`Impossible d'ajouter les groupes: ${formatError(error)}`)
+      }
     })(event)
   }
 
@@ -511,9 +553,9 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
                   loading={loading}
                   required={true}
                   onChange={(val) => {
-                    setValue('branchId', val)
+                    setValue('branchId', val, { shouldDirty: true })
                     if (val) {
-                      setBranchId(val.id)
+                      setBranchId(Number(val.id))
                     } else {
                       setBranchId(null)
                     }
@@ -538,7 +580,11 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
           color="#28c76f"
         >
           <DragDropContainer>
-            {branchId ? (
+            {branchId && subjectsLoading ? (
+              <EmptyStateMessage role="status">
+                <p>Chargement des matières…</p>
+              </EmptyStateMessage>
+            ) : branchId ? (
               <>
                 <DragDropProvider
                   onDragStart={handleDragStart}
@@ -585,7 +631,7 @@ const SubjectGroupForm: FC<SubjectGroupFormProps> = (props) => {
         <StickyActions>
           <ActionButtons
             cancelAction={props.modal?.hide}
-            isSubmitting={props.loading}
+            isSubmitting={isSubmitting || props.loading || creatingGroup}
             popover={props.popover}
             dirty={isDirty}
             onSubmit={onSubmit}

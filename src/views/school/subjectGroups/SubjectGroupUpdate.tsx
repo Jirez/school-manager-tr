@@ -5,7 +5,7 @@ import { BranchSubjectGroupUpdateDocument } from '@/gql/graphql'
 const SubjectGroupUpdate = (props: any) => (
   <UpdateItem
     mutation={BranchSubjectGroupUpdateDocument}
-    form={<SubjectGroupForm {...props} />}
+    form={<SubjectGroupForm {...props} editing />}
   />
 )
 
